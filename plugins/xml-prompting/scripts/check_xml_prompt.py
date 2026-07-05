@@ -9,7 +9,7 @@ blocks a dispatch.
 import json
 import sys
 
-REQUIRED_TAGS = ("<task>", "<context>", "<output_format>")
+REQUIRED_TAGS = ("<task>", "<context>", "<constraints>", "<output_format>")
 LENGTH_THRESHOLD = 400
 
 DENY_REASON = (

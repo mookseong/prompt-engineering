@@ -1,5 +1,6 @@
 {
   "name": "prompt-engineering",
+  "description": "Prompt-engineering plugins for Claude Code, starting with XML-structured subagent dispatch prompts",
   "owner": {
     "name": "mookseong",
     "email": "kmkook12312@gmail.com"

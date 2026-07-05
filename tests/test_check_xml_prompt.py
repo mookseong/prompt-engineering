@@ -56,6 +56,11 @@ class CheckXmlPromptTest(unittest.TestCase):
         result = run_hook(json.dumps({"tool_input": {"prompt": 42}}))
         self.assertEqual(result.returncode, 0)
 
+    def test_constraints_only_long_prompt_allowed(self):
+        prompt = "<constraints>" + LONG_PLAIN + "</constraints>"
+        result = run_hook(json.dumps({"tool_input": {"prompt": prompt}}))
+        self.assertEqual(result.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

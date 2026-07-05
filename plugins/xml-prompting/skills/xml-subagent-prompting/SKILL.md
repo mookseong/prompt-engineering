@@ -15,7 +15,8 @@ unambiguously, especially when your prompt mixes instructions, context,
 examples, and variable inputs."
 
 A companion PreToolUse hook enforces this: a dispatch prompt that is 400+
-characters or contains a code fence, but has no XML tags, is denied. If a
+characters or contains a code fence, but has none of the standard XML tags
+(`<task>`, `<context>`, `<constraints>`, `<output_format>`), is denied. If a
 dispatch gets denied, restructure it using this skill and retry.
 
 ## When to apply
