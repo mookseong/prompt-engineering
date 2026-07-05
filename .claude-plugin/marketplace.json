@@ -1,0 +1,14 @@
+{
+  "name": "prompt-engineering",
+  "owner": {
+    "name": "mookseong",
+    "email": "kmkook12312@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "xml-prompting",
+      "source": "./plugins/xml-prompting",
+      "description": "XML-structured subagent dispatch prompts: a skill with per-agent-type templates plus a PreToolUse hook that enforces XML structure on complex dispatches"
+    }
+  ]
+}
