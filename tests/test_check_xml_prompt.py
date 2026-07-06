@@ -17,13 +17,27 @@ def run_hook(stdin_text):
 
 
 LONG_PLAIN = "Refactor the session module and update every caller. " * 10  # > 400 chars, no fence, no tags
+LONG_MULTIPART = (
+    LONG_PLAIN
+    + "\n\nCheck these areas:\n- session store\n- token refresh\n- logout flow\n\nReport back a table."
+)
 
 
 class CheckXmlPromptTest(unittest.TestCase):
-    def test_long_prompt_without_tags_denied(self):
-        result = run_hook(json.dumps({"tool_input": {"prompt": LONG_PLAIN}}))
+    def test_long_multipart_without_tags_denied(self):
+        result = run_hook(json.dumps({"tool_input": {"prompt": LONG_MULTIPART}}))
         self.assertEqual(result.returncode, 2)
         self.assertIn("xml-subagent-prompting", result.stderr)
+
+    def test_long_single_instruction_allowed(self):
+        # length alone is not a criterion: long prose with no parts stays plain
+        result = run_hook(json.dumps({"tool_input": {"prompt": LONG_PLAIN}}))
+        self.assertEqual(result.returncode, 0)
+
+    def test_custom_tag_pair_counts_as_structure(self):
+        prompt = "fix this <code>```js\nfoo()\n```</code> and report"
+        result = run_hook(json.dumps({"tool_input": {"prompt": prompt}}))
+        self.assertEqual(result.returncode, 0)
 
     def test_long_prompt_with_task_tag_allowed(self):
         prompt = "<task>" + LONG_PLAIN + "</task>"
