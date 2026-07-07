@@ -14,10 +14,14 @@ prompting guidance: "XML tags help Claude parse complex prompts
 unambiguously, especially when your prompt mixes instructions, context,
 examples, and variable inputs."
 
-A companion PreToolUse hook enforces this: a dispatch prompt that is 400+
-characters or contains a code fence, but has none of the standard XML tags
-(`<task>`, `<context>`, `<constraints>`, `<output_format>`), is denied. If a
-dispatch gets denied, restructure it using this skill and retry.
+A companion PreToolUse hook enforces this: a dispatch prompt that contains
+a code fence, or is 400+ characters with a multi-part shape (several
+paragraphs plus a bullet or numbered list), but has no closed XML tag pair,
+is denied. Any properly closed tag pair counts as structure (custom tags
+like `<scope>` or `<diff>` included), not just the standard tags below. A
+long single instruction with no parts stays plain text. If a dispatch gets
+denied, restructure it using this skill and retry. A SessionStart hook also
+injects this rule into every session so dispatches are structured upfront.
 
 ## When to apply
 
