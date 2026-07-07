@@ -1,9 +1,11 @@
 XML DISPATCH RULE (xml-prompting plugin, enforced by PreToolUse hook):
 
-Every Agent/Task dispatch prompt that is 400+ characters OR embeds data
-(code fence, diff, log, file contents) MUST be structured with XML tags:
+Every Agent/Task dispatch prompt that embeds data (code fence, diff, log,
+file contents) OR is 400+ characters with multiple parts (task + context,
+constraints, lists, output format) MUST be structured with XML tags:
 <task> (always first), plus <context>, <constraints>, <output_format> as
-needed (also <scope>, <files>, <data>).
+needed (also <scope>, <files>, <data>). A long single instruction with no
+parts and no embedded data stays plain text.
 
 This applies to dispatches composed by ANY skill or workflow — including
 superpowers (subagent-driven-development, dispatching-parallel-agents,
