@@ -14,6 +14,9 @@ prompting guidance: "XML tags help Claude parse complex prompts
 unambiguously, especially when your prompt mixes instructions, context,
 examples, and variable inputs."
 
+Codex MCP dispatches (mcp__codex__codex) are NOT covered here — use
+codex-prompting:codex-subagent-prompting (Markdown sections) instead.
+
 A companion PreToolUse hook enforces this: a dispatch prompt that contains
 a code fence, or is 400+ characters with a multi-part shape (several
 paragraphs plus a bullet or numbered list), but has no closed XML tag pair,

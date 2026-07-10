@@ -1,7 +1,7 @@
 {
   "name": "xml-prompting",
-  "version": "0.1.0",
-  "description": "XML-structured subagent dispatch prompts: a skill with per-agent-type templates plus a PreToolUse hook that enforces XML structure on complex dispatches",
+  "version": "0.2.0",
+  "description": "XML-structured subagent dispatch prompts: a skill with per-agent-type templates, a PreToolUse hook that enforces XML structure on multipart/embedded-data dispatches, and a SessionStart rule injection",
   "author": {
     "name": "mookseong",
     "email": "kmkook12312@gmail.com"

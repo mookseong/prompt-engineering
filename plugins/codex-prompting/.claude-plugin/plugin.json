@@ -1,0 +1,11 @@
+{
+  "name": "codex-prompting",
+  "version": "0.1.0",
+  "description": "Markdown-structured Codex MCP dispatch prompts: a skill with per-task-type templates plus sandbox/approval-policy/cwd parameter guidance for delegating to Codex",
+  "author": {
+    "name": "mookseong",
+    "email": "kmkook12312@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": ["prompt-engineering", "codex", "mcp", "subagent", "delegation"]
+}

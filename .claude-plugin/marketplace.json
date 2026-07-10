@@ -10,6 +10,11 @@
       "name": "xml-prompting",
       "source": "./plugins/xml-prompting",
       "description": "XML-structured subagent dispatch prompts: a skill with per-agent-type templates plus a PreToolUse hook that enforces XML structure on complex dispatches"
+    },
+    {
+      "name": "codex-prompting",
+      "source": "./plugins/codex-prompting",
+      "description": "Markdown-structured Codex MCP dispatch prompts: a skill with per-task-type templates plus sandbox/approval-policy/cwd parameter guidance for delegating to Codex"
     }
   ]
 }
