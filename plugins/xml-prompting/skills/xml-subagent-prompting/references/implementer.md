@@ -41,7 +41,7 @@ Report: files changed, test command run, pass/fail output verbatim.
 </output_format>
 
 <success_criteria>
-Concrete, checkable completion conditions.
+A command that can actually run, not a claim.
 </success_criteria>
 ```
 
