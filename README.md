@@ -55,5 +55,9 @@ For local development:
 ## Tests
 
 ```
-python3 -m unittest tests.test_check_xml_prompt
+python3 -m unittest tests.test_check_xml_prompt tests.test_templates
 ```
+
+`test_templates` asserts every dispatch block under `references/` carries a
+closed XML tag pair and is allowed by the hook — a template the plugin
+would deny, or one that quietly lost its structure, is self-defeating.
