@@ -4,6 +4,16 @@ Use when dispatching a subagent to write or modify code — plan tasks, bug
 fixes, refactors. These dispatches always carry plan excerpts, target
 files, constraints, and a report format, so they always get XML structure.
 
+Write `<success_criteria>` as a command that can actually run, not a claim:
+`./gradlew test --tests SignupTest`, not "tests pass". `<output_format>`
+already demands the output verbatim, so the subagent returns evidence
+rather than an assertion.
+
+Do not add "verify your work", "double-check", or "use a subagent to
+verify" to a dispatch. Current models already self-verify; these
+instructions compound into over-verification and cost tokens without
+improving results.
+
 ## Skeleton
 
 ```text
@@ -22,6 +32,8 @@ Plan excerpt and prior decisions the subagent cannot discover on its own.
 - TDD: write the failing test first
 - Files that must not be modified
 - Style rules to follow
+- Scope: implement exactly this task. No refactors, no extra abstractions,
+  no features beyond what is asked.
 </constraints>
 
 <output_format>
@@ -52,6 +64,8 @@ field-level errors. Prior decision: zod is the chosen validation library.
 - TDD: write the failing test first
 - Do not modify src/schemas/user.ts
 - Match existing code style
+- Scope: implement exactly this task. No refactors, no extra abstractions,
+  no features beyond what is asked.
 </constraints>
 
 <output_format>
@@ -59,7 +73,7 @@ Report: files changed, test command run, pass/fail output verbatim.
 </output_format>
 
 <success_criteria>
-All new and existing tests pass. Invalid inputs rejected with
-field-level errors.
+`npm test -- signup` passes. Invalid inputs rejected with field-level
+errors.
 </success_criteria>
 ```
