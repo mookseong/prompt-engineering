@@ -43,6 +43,11 @@ send plain text. Prompt length alone is deliberately NOT a criterion: a
 long single instruction is fine as plain text, and a short prompt with an
 embedded diff still needs tags.
 
+Modern Claude models parse structure without XML; headings and whitespace
+often suffice. The trigger cases above — mixed content types, hard content
+boundaries — are the ones Anthropic's guidance still names as XML's
+remaining edge.
+
 ## Standard tags
 
 | Tag | Purpose |
@@ -65,6 +70,11 @@ embedded diff still needs tags.
 4. **Keep data verbatim.** Paste code/diffs/logs unmodified inside their
    tag. If the data itself contains the same tag literal, rename the outer
    tag (e.g. `<patch_content>` instead of `<diff>`).
+5. **Write dispatches in English.** Dispatch prompts are
+   machine-to-machine; English keeps them consistent with the identifiers,
+   paths, and tool output they carry, and costs fewer tokens in the
+   caller's context. Exceptions: verbatim data stays verbatim (rule 4), and
+   domain nouns keep whatever language the project's own specs use.
 
 ## Example
 
@@ -116,3 +126,6 @@ Read the matching template before composing the dispatch prompt:
 | Implementing/modifying code from a plan or task | `references/implementer.md` |
 | Reviewing a diff, branch, or file | `references/reviewer.md` |
 | Locating code, mapping usage, answering "where/what" | `references/investigator.md` |
+
+The reviewer template asks for coverage, not a filtered list. Filter before
+acting on findings — that is the caller's job, not the subagent's.
