@@ -3,10 +3,17 @@
 Use when dispatching a subagent to review a diff, branch, or file. The
 embedded diff is exactly the delimiter-collision case XML tags exist for.
 
+Ask for coverage, not a filtered list. Current Claude models follow a
+reporting cap literally: told to report only serious issues, they
+investigate just as deeply and then withhold findings below the stated bar,
+so recall drops while precision rises. Put what to examine in `<task>`, keep
+`<review_criteria>` about how much to report, and filter the returned list
+yourself before acting on it.
+
 ## Skeleton
 
 ```text
-<task>What to review and for what.</task>
+<task>What to review, and what to examine it for.</task>
 
 <diff>
 Verbatim diff. If reviewing a branch or files instead, replace with
@@ -14,18 +21,26 @@ Verbatim diff. If reviewing a branch or files instead, replace with
 </diff>
 
 <review_criteria>
-- What to prioritize and what to flag
+Report every issue you find, including ones you are uncertain about or
+consider low-severity. Do not filter for importance or confidence at this
+stage — the dispatching agent filters before acting. Your goal here is
+coverage: better to surface a finding that gets filtered out than to
+silently drop a real bug.
 </review_criteria>
 
 <output_format>
-The exact finding format expected back.
+The exact finding format expected back. Include severity and confidence
+fields so the caller can rank.
 </output_format>
 ```
 
 ## Example
 
 ```text
-<task>Review the diff below for correctness, test coverage, and scope creep.</task>
+<task>
+Review the diff below. Examine it for correctness bugs, missing test cases
+on new branches, and changes unrelated to the stated task.
+</task>
 
 <diff>
 --- a/src/forms/signup.ts
@@ -40,13 +55,17 @@ The exact finding format expected back.
 </diff>
 
 <review_criteria>
-- Correctness bugs first, style last
-- Flag changes unrelated to the stated task
-- Flag missing test cases for new branches
+Report every issue you find, including ones you are uncertain about or
+consider low-severity. Do not filter for importance or confidence at this
+stage — the dispatching agent filters before acting. Your goal here is
+coverage: better to surface a finding that gets filtered out than to
+silently drop a real bug.
 </review_criteria>
 
 <output_format>
-One line per finding: path:line — severity (critical/major/minor) —
-problem — suggested fix. No praise. Empty list if clean.
+One line per finding:
+path:line — severity (critical/major/minor) — confidence (high/med/low)
+— problem — suggested fix
+No praise. Empty list if clean.
 </output_format>
 ```
