@@ -14,5 +14,10 @@ with this prompt", restructure that prompt into XML tags BEFORE calling the
 Agent tool. Non-compliant dispatches are denied by a hook — structure them
 upfront instead of retrying after denial.
 
+WHEN NOT TO DISPATCH (advisory, not hook-enforced): do not delegate work you
+can finish in a handful of tool calls, do not spawn a subagent to verify or
+double-check your own work, and if one subagent can do the task, use one
+rather than several.
+
 Templates: xml-prompting:xml-subagent-prompting skill, references/
 (implementer.md, reviewer.md, investigator.md).
