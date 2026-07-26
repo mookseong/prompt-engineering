@@ -10,6 +10,10 @@ so recall drops while precision rises. Put what to examine in `<task>`, keep
 `<review_criteria>` about how much to report, and filter the returned list
 yourself before acting on it.
 
+The `<review_criteria>` block below is fixed boilerplate — copy it as-is.
+Customize `<task>` and `<output_format>` per review; leave the reporting
+threshold alone.
+
 ## Skeleton
 
 ```text
@@ -63,9 +67,9 @@ silently drop a real bug.
 </review_criteria>
 
 <output_format>
-One line per finding:
-path:line — severity (critical/major/minor) — confidence (high/med/low)
-— problem — suggested fix
+One line per finding, fields in this order:
+path:line, severity (critical/major/minor), confidence (high/med/low),
+the problem, the suggested fix.
 No praise. Empty list if clean.
 </output_format>
 ```
