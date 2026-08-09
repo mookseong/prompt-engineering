@@ -4,7 +4,7 @@ A Claude Code plugin marketplace for subagent dispatch prompting.
 
 ## Plugins
 
-### xml-prompting (0.3.0)
+### xml-prompting (0.4.0)
 
 Structures Claude subagent (Task/Agent tool) dispatch prompts with XML
 tags, per Anthropic's official prompting guidance. Ships:
@@ -19,7 +19,10 @@ tags, per Anthropic's official prompting guidance. Ships:
   open on errors. Requires `python3` on PATH.
 - **Hook** (SessionStart) — injects the dispatch rule into every session
   so prompts are structured upfront instead of denied and retried, plus an
-  advisory note on when not to dispatch at all.
+  advisory criterion for which work is worth a subagent at all. That
+  criterion states only what the per-model prompting guides agree on: the
+  clauses that invert between Opus 5 and Fable 5 are left out, because the
+  injected text cannot know which model is running.
 
 ### codex-prompting (0.1.0)
 
